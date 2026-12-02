@@ -39,8 +39,4 @@ I'm interested in game development, and software engineering. Always curious, al
   <img src="https://img.shields.io/badge/Figma-F24E1E?style=for-the-badge&logo=figma&logoColor=white" alt="Figma" />
 </p>
 
-<hr>
-
-<hr>
----
 <p align="center"><i>⭐️ From <a href="https://github.com/SpamSnowy">SpamSnowy</a></i></p>
