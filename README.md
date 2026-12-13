@@ -1,7 +1,8 @@
 
 ### 🚀 About Me
 
-I'm a university student passionate about programming and building cool things. I enjoy exploring new ideas, learning new skills, and turning creative thoughts into real world projects.  
+I'm a university student?? 
+Passionate about programming and building cool things. I enjoy exploring new ideas, learning new skills, and turning creative thoughts into real world projects.  
 I'm interested in game development, and software engineering. Always curious, always learning, and always looking for the next challenge.  
 **Learn. Build. Create. Repeat.**
 
