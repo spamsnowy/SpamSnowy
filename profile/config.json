@@ -1,19 +1,78 @@
 {
   "username": "SpamSnowy",
-  "name": "SNOWY",
-  "role": "Web developer",
+  "name": "SPAMSNOWY",
+  "role": "Game developer",
   "location": "",
-  "accent": "#E1141A",
+  "accent": "#8957E5",
   "about": [
-    ["building my GitHub profile out of squares", "today"],
-    ["learning Git and GitHub by making websites", "earlier"]
+    [
+      "building small games to sharpen my skills",
+      "today"
+    ],
+    [
+      "learning gameplay programming and 3D",
+      "this week"
+    ],
+    [
+      "experimenting with 3D models on the web",
+      "earlier"
+    ],
+    [
+      "init: player turned game developer",
+      "start"
+    ]
   ],
-  "stack": ["HTML5", "CSS", "JavaScript", "Git", "GitHub"],
+  "stack": [
+    "Unity",
+    "Unreal Engine",
+    "Godot",
+    "Blender",
+    "C++",
+    ".NET",
+    "JavaScript",
+    "Git"
+  ],
   "projects": [
-    {"name":"3D-interactive","text":"Testing 3D models in websites","language":"HTML","tags":["3d","web"]},
-    {"name":"Group-15-web-project","text":"Group 15 web project","language":"JavaScript","tags":["team","web"]},
-    {"name":"Orbit_Space","text":"A website made for learning Git and GitHub","language":"HTML","tags":["git","web"]},
-    {"name":"Test-web-Page","text":"My personal website, made while learning Git","language":"HTML","tags":["personal"]}
+    {
+      "name": "3D-interactive",
+      "text": "Testing 3D models in websites",
+      "language": "HTML",
+      "tags": [
+        "3d",
+        "web"
+      ]
+    },
+    {
+      "name": "Group-15-web-project",
+      "text": "Group 15 web project",
+      "language": "JavaScript",
+      "tags": [
+        "team",
+        "web"
+      ]
+    },
+    {
+      "name": "Orbit_Space",
+      "text": "A website made for learning Git and GitHub",
+      "language": "HTML",
+      "tags": [
+        "git",
+        "web"
+      ]
+    },
+    {
+      "name": "Test-web-Page",
+      "text": "My personal website, made while learning Git",
+      "language": "HTML",
+      "tags": [
+        "personal"
+      ]
+    }
   ],
-  "links": {"GitHub":"https://github.com/SpamSnowy","Instagram":"","LinkedIn":"","Email":""}
+  "links": {
+    "GitHub": "https://github.com/SpamSnowy",
+    "Instagram": "",
+    "LinkedIn": "",
+    "Email": ""
+  }
 }

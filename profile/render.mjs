@@ -14,10 +14,11 @@ const data = real ? JSON.parse(fs.readFileSync('profile/data/github.json')) : {
 };
 
 const mix = (a, b, t) => '#' + [1, 3, 5].map(i => Math.round(parseInt(a.slice(i, i + 2), 16) * (1 - t) + parseInt(b.slice(i, i + 2), 16) * t).toString(16).padStart(2, '0')).join('');
-const A = cfg.accent;
-const themes = {
-  light: { card: '#FBF3EC', line: '#EAD3CC', text: '#1E0B0C', sub: '#7A5E5A', sq: ['#F1E2DD', mix('#FBF3EC', A, .25), mix('#FBF3EC', A, .55), A, mix(A, '#000000', .35)] },
-  dark: { card: '#140A0B', line: '#2E1A1C', text: '#FBF3EC', sub: '#A98F8B', sq: ['#24100F', mix('#140A0B', A, .38), mix('#140A0B', A, .65), A, mix(A, '#FFFFFF', .3)] }
+// Purple and white only, the same in GitHub's light and dark modes.
+const themesFor = A => {
+  const W = t => mix('#FFFFFF', A, t);
+  const t = { card: '#FFFFFF', line: W(.35), text: A, sub: W(.8), sq: [W(.12), W(.35), W(.65), A, A] };
+  return { light: t, dark: t };
 };
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const txt = (x, y, s, size, fill, extra = '') => `<text x="${x}" y="${y}" font-size="${size}" fill="${fill}" ${extra}>${esc(s)}</text>`;
@@ -32,15 +33,17 @@ async function save(file, w, h, t, body) {
   const css = `@font-face{font-family:J;src:url(data:font/woff2;base64,${f}) format('woff2')}text{font-family:J,monospace}
 .a{animation:p 12s infinite backwards;transform-box:fill-box;transform-origin:center}
 @keyframes p{0%{opacity:0;transform:scale(.3)}5%,88%{opacity:1;transform:scale(1)}94%,100%{opacity:0;transform:scale(.3)}}
-@media(prefers-reduced-motion:reduce){.a{animation:none}}`;
+.w{animation:w 3s ease-in-out infinite}
+@keyframes w{0%,30%,100%{transform:translateY(0)}15%{transform:translateY(-8px)}}
+@media(prefers-reduced-motion:reduce){.a,.w{animation:none}}`;
   fs.writeFileSync(`profile/cards/${file}.svg`, `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}"><style>${css}</style>${rect(1, 1, w - 2, h - 2, t.card, `stroke="${t.line}" style="rx:14px"`)}${body}</svg>`);
 }
 
 const glyphs = { A:'0E11111F111111',B:'1E11111E11111E',C:'0E11101010110E',D:'1E11111111111E',E:'1F10101E10101F',F:'1F10101E101010',G:'0E11101711110F',H:'1111111F111111',I:'0E04040404040E',J:'0702020202120C',K:'11121418141211',L:'1010101010101F',M:'111B1515111111',N:'11111915131111',O:'0E11111111110E',P:'1E11111E101010',Q:'0E11111115120D',R:'1E11111E141211',S:'0F10100E01011E',T:'1F040404040404',U:'1111111111110E',V:'11111111110A04',W:'1111111515150A',X:'11110A040A1111',Y:'11110A04040404',Z:'1F01020408101F' };
 
 async function photo(t, dark) {
-  const file = 'profile/avatar.jpg';
-  if (!fs.existsSync(file)) return rect(50, 50, 320, 320, t.sq[0]) + txt(210, 215, 'add avatar.jpg', 22, t.sub, 'text-anchor="middle"');
+  const file = 'profile/avatar.jpeg';
+  if (!fs.existsSync(file)) return rect(50, 50, 320, 320, t.sq[0]) + txt(210, 215, 'add avatar.jpeg', 22, t.sub, 'text-anchor="middle"');
   const px = await sharp(file).rotate().resize(40, 40, { fit: 'cover', position: 'attention' }).grayscale().raw().toBuffer({ resolveWithObject: true });
   let out = '';
   for (let i = 0; i < 1600; i++) {
@@ -53,7 +56,7 @@ async function photo(t, dark) {
 }
 
 async function header(t, dark) {
-  const name = cfg.name.toUpperCase().replace(/[^A-Z]/g, '').slice(0, 8);
+  const name = cfg.name.toUpperCase().replace(/[^A-Z]/g, '').slice(0, 12);
   const cols = name.length * 6 + 1, s = Math.min(22, Math.floor(800 / cols));
   let out = await photo(t, dark);
   for (let x = 0; x < cols; x++) for (let y = 0; y < 9; y++) {
@@ -76,7 +79,7 @@ const about = t => {
 };
 
 const icon = (name, x, y, size, fill) => {
-  const key = 'si' + name.toLowerCase().replace(/\./g, 'dot').replace(/[^a-z0-9]/g, '').replace(/^./, c => c.toUpperCase());
+  const key = 'si' + ({ 'C++': 'cplusplus', Godot: 'godotengine', '.NET': 'dotnet' }[name] || name).toLowerCase().replace(/\./g, 'dot').replace(/[^a-z0-9]/g, '').replace(/^./, c => c.toUpperCase());
   const i = icons[key];
   return i ? `<path transform="translate(${x} ${y}) scale(${size / 24})" d="${i.path}" fill="${fill}"/>`
     : `<rect x="${x + 2}" y="${y + 2}" width="${size - 4}" height="${size - 4}" rx="4" fill="none" stroke="${fill}" stroke-width="3"/>`;
@@ -116,8 +119,9 @@ const streak = t => {
   let out = txt(30, 38, 'streak', 18, t.sub) + sample(1280, t);
   data.days.forEach(([date, n], k) => {
     const x = 30 + Math.floor((k + offset) / 7) * 17, y = 62 + ((k + offset) % 7) * 17;
-    out += rect(x, y, 14, 14, t.sq[n ? Math.min(2, Math.ceil(n / 3)) : 0]);
-    if (inBest.has(date)) out += pop(rect(x, y, 14, 14, t.sq[3]), .5 + inBest.get(date) * .2);
+    let cell = rect(x, y, 14, 14, t.sq[n ? Math.min(2, Math.ceil(n / 3)) : 0]);
+    if (inBest.has(date)) cell += pop(rect(x, y, 14, 14, t.sq[3]), .5 + inBest.get(date) * .2);
+    out += `<g class="w" style="animation-delay:${(Math.floor((k + offset) / 7) * .04).toFixed(2)}s">${cell}</g>`;
   });
   const range = best.length ? `${best[0][0]} to ${best.at(-1)[0]}` : '';
   return out + [[`${data.total}`, 'contributions'], [`${current} days`, 'current streak'], [`${best.length} days`, 'longest streak']]
@@ -130,7 +134,7 @@ const project = p => t => pop(rect(24, 30, 16, 16, t.sq[3]), 0) + txt(52, 45, p.
 fs.rmSync('profile/cards', { recursive: true, force: true });
 fs.mkdirSync('profile/cards', { recursive: true });
 async function card(id, w, h, alt, draw) {
-  for (const [mode, t] of Object.entries(themes)) await save(`${id}-${mode}`, w, h, t, await draw(t, mode === 'dark'));
+  for (const [mode, t] of Object.entries(themesFor(cfg.colors?.[id] || cfg.accent))) await save(`${id}-${mode}`, w, h, t, await draw(t, false));
   return `<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/${id}-dark.svg"><img src="profile/cards/${id}-light.svg" alt="${esc(alt)}" width="${w > 700 ? '100%' : w > 400 ? '49%' : '23%'}"></picture>`;
 }
 const md = [];
