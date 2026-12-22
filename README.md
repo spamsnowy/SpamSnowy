@@ -1,43 +1,31 @@
-
-### 🚀 About Me
-
-I'm a university student?? 
-Passionate about programming and building cool things. I enjoy exploring new ideas, learning new skills, and turning creative thoughts into real world projects.  
-I'm interested in game development, and software engineering. Always curious, always learning, and always looking for the next challenge.  
-**Learn. Build. Create. Repeat.**
-
-<hr>
-
-### 🛠️ Tech Stack
-
-<p align="left">
-  <img src="https://img.shields.io/badge/C%2B%2B-00599C?style=for-the-badge&logo=cplusplus&logoColor=white" alt="C++" />
-  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript" />
-  <img src="https://img.shields.io/badge/C-A8B9CC?style=for-the-badge&logo=c&logoColor=black" alt="C" />
-  <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python" />
-  <img src="https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white" alt="HTML5" />
-  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript" />
-  <img src="https://img.shields.io/badge/SQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white" alt="SQL" />
-  <img src="https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React" />
-  <img src="https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=nextdotjs&logoColor=white" alt="Next.js" />
-  <img src="https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white" alt="Node.js" />
-  <img src="https://img.shields.io/badge/Express-000000?style=for-the-badge&logo=express&logoColor=white" alt="Express" />
-  <img src="https://img.shields.io/badge/Tailwind%20CSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white" alt="Tailwind CSS" />
-  <img src="https://img.shields.io/badge/Bootstrap-7952B3?style=for-the-badge&logo=bootstrap&logoColor=white" alt="Bootstrap" />
-  <img src="https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white" alt="FastAPI" />
-  <img src="https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white" alt="PostgreSQL" />
-  <img src="https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white" alt="MySQL" />
-  <img src="https://img.shields.io/badge/MongoDB-47A248?style=for-the-badge&logo=mongodb&logoColor=white" alt="MongoDB" />
-  <img src="https://img.shields.io/badge/Firebase-FFCA28?style=for-the-badge&logo=firebase&logoColor=black" alt="Firebase" />
-  <img src="https://img.shields.io/badge/Supabase-3FCF8E?style=for-the-badge&logo=supabase&logoColor=black" alt="Supabase" />
-  <img src="https://img.shields.io/badge/AWS-232F3E?style=for-the-badge&logo=amazonwebservices&logoColor=white" alt="AWS" />
-  <img src="https://img.shields.io/badge/Google%20Cloud-4285F4?style=for-the-badge&logo=googlecloud&logoColor=white" alt="Google Cloud" />
-  <img src="https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Docker" />
-  <img src="https://img.shields.io/badge/GitHub%20Actions-2088FF?style=for-the-badge&logo=githubactions&logoColor=white" alt="GitHub Actions" />
-  <img src="https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white" alt="Git" />
-  <img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" />
-  <img src="https://img.shields.io/badge/VS%20Code-007ACC?style=for-the-badge&logo=vscodium&logoColor=white" alt="VS Code" />
-  <img src="https://img.shields.io/badge/Figma-F24E1E?style=for-the-badge&logo=figma&logoColor=white" alt="Figma" />
+<p align="center">
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg"><img src="profile/cards/header-light.svg" alt="SNOWY, Web developer" width="100%"></picture>
 </p>
-
-<p align="center"><i>⭐️ From <a href="https://github.com/SpamSnowy">SpamSnowy</a></i></p>
+<p align="center">
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg"><img src="profile/cards/about-light.svg" alt="building my GitHub profile out of squares. learning Git and GitHub by making websites" width="100%"></picture>
+</p>
+<p align="center">
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stack-dark.svg"><img src="profile/cards/stack-light.svg" alt="Tools: HTML5, CSS, JavaScript, Git, GitHub" width="100%"></picture>
+</p>
+<p align="center">
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" alt="Commits 52, repos 6" width="49%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img src="profile/cards/languages-light.svg" alt="Languages used" width="49%"></picture>
+</p>
+<p align="center">
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" alt="Contribution streak" width="100%"></picture>
+</p>
+<p align="center">
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/projects-dark.svg"><img src="profile/cards/projects-light.svg" alt="Projects" width="100%"></picture>
+</p>
+<p align="center">
+<a href="https://github.com/SpamSnowy/3D-interactive"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project0-dark.svg"><img src="profile/cards/project0-light.svg" alt="3D-interactive: Testing 3D models in websites" width="49%"></picture></a>
+<a href="https://github.com/SpamSnowy/Group-15-web-project"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project1-dark.svg"><img src="profile/cards/project1-light.svg" alt="Group-15-web-project: Group 15 web project" width="49%"></picture></a>
+<a href="https://github.com/SpamSnowy/Orbit_Space"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project2-dark.svg"><img src="profile/cards/project2-light.svg" alt="Orbit_Space: A website made for learning Git and GitHub" width="49%"></picture></a>
+<a href="https://github.com/SpamSnowy/Test-web-Page"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project3-dark.svg"><img src="profile/cards/project3-light.svg" alt="Test-web-Page: My personal website, made while learning Git" width="49%"></picture></a>
+</p>
+<p align="center">
+<a href="https://github.com/SpamSnowy"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/github-dark.svg"><img src="profile/cards/github-light.svg" alt="GitHub" width="23%"></picture></a>
+</p>
+<p align="center">
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/footer-dark.svg"><img src="profile/cards/footer-light.svg" alt="git push origin main: Everything up-to-date" width="100%"></picture>
+</p>
