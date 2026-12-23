@@ -17,7 +17,7 @@ const mix = (a, b, t) => '#' + [1, 3, 5].map(i => Math.round(parseInt(a.slice(i,
 // Purple and white only, the same in GitHub's light and dark modes.
 const themesFor = A => {
   const W = t => mix('#FFFFFF', A, t);
-  const t = { card: '#FFFFFF', line: W(.35), text: A, sub: W(.8), sq: [W(.12), W(.35), W(.65), A, A] };
+  const t = { card: '#1A1030', line: '#4C2F8A', text: '#FFFFFF', sub: '#C9B8F5', sq: ['#2C1D52', mix('#2C1D52', A, .6), A, W(.55), '#FFFFFF'] };
   return { light: t, dark: t };
 };
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -27,6 +27,66 @@ const rect = (x, y, w, h, fill, extra = '') => `<rect x="${x}" y="${y}" width="$
 const pop = (body, delay) => `<g class="a" style="animation-delay:${delay.toFixed(2)}s">${body}</g>`;
 const sample = (w, t) => real ? '' : txt(w - 24, 34, 'Sample data', 14, t.sub, 'text-anchor="end"');
 
+const orbit = (w, h, t) => [[8, .25], [3, 1]].map(([sw, op]) => `<rect class="o" x="2" y="2" width="${w - 4}" height="${h - 4}" rx="13" fill="none" stroke="${t.sq[3]}" stroke-width="${sw}" stroke-opacity="${op}" stroke-linecap="round" pathLength="1000" stroke-dasharray="120 380"/>`).join('');
+
+const snake = t => {
+  const path = 'M40 70H1240V100H80V130H1240V160H40Z', len = 4900, dur = 16;
+  const rows = [[70, 0, 1, 40], [100, 1230, -1, 1240], [130, 1260, 1, 80], [160, 2450, -1, 1240]];
+  let out = txt(30, 38, 'snake.exe', 18, t.sub);
+  for (const [y, start, dir, x0] of rows) for (let x = 120; x <= 1200; x += 60) {
+    const f = ((start + (x - x0) * dir) / len).toFixed(4);
+    out += `<rect x="${x - 6}" y="${y - 6}" width="12" height="12" rx="3" fill="${t.sq[4]}"><animate attributeName="opacity" values="1;0" keyTimes="0;${f}" calcMode="discrete" dur="${dur}s" repeatCount="indefinite"/></rect>`;
+  }
+  for (let i = 13; i >= 0; i--) out += `<rect class="m" x="-10" y="-10" width="20" height="20" rx="5" fill="${i ? t.sq[3] : '#FFFFFF'}"><animateMotion path="${path}" dur="${dur}s" begin="-${(dur - i * 22 / len * dur).toFixed(3)}s" repeatCount="indefinite"/></rect>`;
+  return out;
+};
+
+const list = sec => t => txt(30, 38, sec.title, 18, t.sub) + sec.items.map(([label, tag], i) => {
+  const y = 58 + i * 46;
+  return pop(rect(30, y, 1220, 38, t.sq[0]) + rect(46, y + 12, 14, 14, t.sq[3]) + txt(78, y + 25, label, 18, t.text) + txt(1230, y + 25, tag, 15, t.sub, 'text-anchor="end"'), i * .3);
+}).join('');
+
+const player = t => {
+  const level = 1 + Math.floor(Math.sqrt(data.total)), from = (level - 1) ** 2, to = level ** 2;
+  const filled = Math.floor((data.total - from) / (to - from) * 40);
+  return txt(30, 38, 'player stats', 18, t.sub) + sample(1280, t) + txt(30, 90, `LEVEL ${level}`, 34, t.text) + txt(1250, 90, `${data.total} / ${to} XP (contributions)`, 16, t.sub, 'text-anchor="end"') +
+    Array.from({ length: 40 }, (_, i) => rect(30 + i * 30.5, 110, 26, 26, t.sq[0]) + (i < filled ? pop(rect(30 + i * 30.5, 110, 26, 26, t.sq[3]), i * .08) : '')).join('');
+};
+
+const wave = t => Array.from({ length: 61 }, (_, i) => `<g class="w" style="animation-delay:${(i * .05).toFixed(2)}s">${rect(30 + i * 20, 25, 14, 14, t.sq[2 + i % 3])}</g>`).join('');
+
+const an = (attr, values, dur, extra = '') => `<animate attributeName="${attr}" values="${values}" dur="${dur}s" repeatCount="indefinite" ${extra}/>`;
+const title = (name, t) => txt(30, 38, name, 18, t.sub);
+const bar = (x, y, w, h, fill, anim) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="${fill}">${anim}</rect>`;
+
+const pong = t => title('paddle_rally.exe', t) +
+  bar(50, 60, 16, 70, t.sq[3], an('y', '60;140;60;140;60', 8)) + bar(1214, 140, 16, 70, t.sq[3], an('y', '140;60;140;60;140', 8)) +
+  bar(70, 85, 20, 20, t.text, an('x', '70;1190;70', 4) + an('y', '85;165;85;165;85', 8));
+
+const bricks = t => {
+  let out = title('brick_breaker.exe', t);
+  for (let r = 0; r < 4; r++) for (let i = 0; i < 20; i++)
+    out += bar(35 + i * 61, 55 + r * 24, 55, 18, t.sq[2 + (r + i) % 3], an('opacity', '1;0', 12, `calcMode="discrete" keyTimes="0;${(.05 + ((i * 7 + r * 13) % 80) / 90).toFixed(3)}"`));
+  return out + bar(580, 225, 120, 14, t.sq[3], an('x', '100;1060;300;900;100', 8)) + bar(150, 205, 16, 16, t.text, an('x', '150;1110;350;950;150', 8) + an('y', '205;150;205', 2));
+};
+
+const shooter = t => {
+  let out = title('space_shooter.exe', t), fleet = '';
+  for (let r = 0; r < 3; r++) for (let i = 0; i < 12; i++) {
+    const x = 120 + i * 80, y = 55 + r * 34;
+    fleet += `<path d="M${x} ${y + 6}h6v-6h18v6h6v12h-6v6h-6v-6h-6v6h-6v-6h-6z" fill="${t.sq[2 + r % 3]}">${an('opacity', '1;0', 10, `calcMode="discrete" keyTimes="0;${(.1 + ((i * 5 + r * 11) % 36) / 42).toFixed(3)}"`)}</path>`;
+  }
+  out += `<g>${fleet}<animateTransform attributeName="transform" type="translate" values="0 0;100 0;0 0" dur="5s" repeatCount="indefinite"/></g>`;
+  for (let i = 0; i < 3; i++) out += bar(637, 205, 6, 18, t.text, an('y', '205;50', .9, `begin="-${i * .3}s"`) + an('x', '137;1137;137', 9));
+  return out + `<path d="M610 245h60v-14h-22v-14h-16v14h-22z" fill="${t.sq[3]}"><animateTransform attributeName="transform" type="translate" values="-500 0;500 0;-500 0" dur="9s" repeatCount="indefinite"/></path>`;
+};
+
+const runner = t => {
+  let out = title('block_jumper.exe', t) + bar(30, 190, 1220, 6, t.sq[3], '');
+  for (let i = 0; i < 3; i++) out += bar(1230, 160, 20, 30, t.sq[2], an('x', '1220;30', 4.5, `begin="-${i * 1.5}s"`));
+  return out + bar(200, 160, 30, 30, t.text, an('y', '160;160;100;160;160', 1.5, `keyTimes="0;.2;.45;.7;1" begin="-${((1220 - 215) / 1190 * 4.5 % 1.5 - .68).toFixed(2)}s"`));
+};
+
 async function save(file, w, h, t, body) {
   const chars = [...new Set((body.replace(/<[^>]+>/g, '') + 'abc').replace(/&(amp|lt|gt|quot);/g, '&<>"'))].join('');
   const f = (await subsetFont(font, chars, { targetFormat: 'woff2' })).toString('base64');
@@ -35,22 +95,26 @@ async function save(file, w, h, t, body) {
 @keyframes p{0%{opacity:0;transform:scale(.3)}5%,88%{opacity:1;transform:scale(1)}94%,100%{opacity:0;transform:scale(.3)}}
 .w{animation:w 3s ease-in-out infinite}
 @keyframes w{0%,30%,100%{transform:translateY(0)}15%{transform:translateY(-8px)}}
-@media(prefers-reduced-motion:reduce){.a,.w{animation:none}}`;
-  fs.writeFileSync(`profile/cards/${file}.svg`, `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}"><style>${css}</style>${rect(1, 1, w - 2, h - 2, t.card, `stroke="${t.line}" style="rx:14px"`)}${body}</svg>`);
+.o{animation:o 6s linear infinite}@keyframes o{to{stroke-dashoffset:-1000}}
+@media(prefers-reduced-motion:reduce){.a,.w,.o{animation:none}.m{display:none}}`;
+  fs.writeFileSync(`profile/cards/${file}.svg`, `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}"><style>${css}</style>${rect(1, 1, w - 2, h - 2, t.card, `stroke="${t.line}" style="rx:14px"`)}${body}${orbit(w, h, t)}</svg>`);
 }
 
 const glyphs = { A:'0E11111F111111',B:'1E11111E11111E',C:'0E11101010110E',D:'1E11111111111E',E:'1F10101E10101F',F:'1F10101E101010',G:'0E11101711110F',H:'1111111F111111',I:'0E04040404040E',J:'0702020202120C',K:'11121418141211',L:'1010101010101F',M:'111B1515111111',N:'11111915131111',O:'0E11111111110E',P:'1E11111E101010',Q:'0E11111115120D',R:'1E11111E141211',S:'0F10100E01011E',T:'1F040404040404',U:'1111111111110E',V:'11111111110A04',W:'1111111515150A',X:'11110A040A1111',Y:'11110A04040404',Z:'1F01020408101F' };
 
-async function photo(t, dark) {
-  const file = 'profile/avatar.jpeg';
-  if (!fs.existsSync(file)) return rect(50, 50, 320, 320, t.sq[0]) + txt(210, 215, 'add avatar.jpeg', 22, t.sub, 'text-anchor="middle"');
-  const px = await sharp(file).rotate().resize(40, 40, { fit: 'cover', position: 'attention' }).grayscale().raw().toBuffer({ resolveWithObject: true });
+async function photo(t) {
+  const file = 'profile/avatar.jpg';
+  if (!fs.existsSync(file)) return rect(30, 30, 360, 360, t.sq[0]) + txt(210, 215, 'add avatar.jpg', 22, t.sub, 'text-anchor="middle"');
+  const n = 72, s = 360 / n;
+  const px = await sharp(file).rotate().resize(n, n, { fit: 'cover' }).removeAlpha().toColourspace('srgb').raw().toBuffer();
   let out = '';
-  for (let i = 0; i < 1600; i++) {
-    const v = px.data[i * px.info.channels];
-    // Near-white is background. Dark mode lights the bright skin; light mode inks the shadows.
-    const level = v > 232 ? 0 : 1 + Math.min(3, Math.floor((dark ? v : 232 - v) / 58.1));
-    out += pop(rect(50 + (i % 40) * 8, 50 + Math.floor(i / 40) * 8, 7, 7, t.sq[level]), (i % 40 + Math.floor(i / 40)) * .02);
+  for (let x = 0; x < n; x++) {
+    let col = '';
+    for (let y = 0; y < n; y++) {
+      const i = (y * n + x) * 3;
+      col += `<path fill="#${px.subarray(i, i + 3).toString('hex')}" d="M${30 + x * s} ${30 + y * s}h${s - .4}v${s - .4}h-${s - .4}z"/>`;
+    }
+    out += pop(col, x * .02);
   }
   return out;
 }
@@ -66,7 +130,7 @@ async function header(t, dark) {
     out += rect(...cell, t.sq[0]);
     if (on) out += pop(rect(...cell, t.sq[3]), .6 + x * .05);
   }
-  return out + txt(420, 320, cfg.role, 26, t.text) + txt(420, 356, cfg.location, 18, t.sub);
+  return out + txt(420, 290, cfg.role, 26, t.text) + (cfg.bio || []).map((l, i) => txt(420, 326 + i * 28, l, 18, t.sub)).join('') + txt(420, 388, cfg.location, 16, t.sub);
 }
 
 const about = t => {
@@ -140,9 +204,16 @@ async function card(id, w, h, alt, draw) {
 const md = [];
 md.push(await card('header', 1280, 420, `${cfg.name}, ${cfg.role}`, header));
 md.push(await card('about', 1280, 60 + cfg.about.length * 36, cfg.about.map(a => a[0]).join('. '), about));
+md.push(await card('player', 1280, 165, 'Player level from contributions', player));
+md.push(await card('wave1', 1280, 65, 'Divider', wave));
 md.push(await card('stack', 1280, 60 + Math.ceil(cfg.stack.length / 8) * 130, 'Tools: ' + cfg.stack.join(', '), stack));
 md.push(await card('stats', 630, 370, `${real ? '' : 'Sample data. '}Commits ${data.commits}, repos ${data.repos}`, stats) + '\n' + await card('languages', 630, 370, 'Languages used', langs));
 md.push(await card('streak', 1280, 220, 'Contribution streak', streak));
+for (const [i, sec] of (cfg.sections || []).entries()) md.push(await card('section' + i, 1280, 70 + sec.items.length * 46, `${sec.title}: ${sec.items.map(x => x[0]).join(', ')}`, list(sec)));
+md.push(await card('wave2', 1280, 65, 'Divider', wave));
+md.push(await card('snake', 1280, 190, 'Animated snake game', snake));
+for (const [id, h, alt, draw] of [['pong', 230, 'Paddle rally', pong], ['bricks', 260, 'Brick breaker', bricks], ['shooter', 260, 'Space shooter', shooter], ['runner', 210, 'Block jumper', runner]])
+  md.push(await card(id, 1280, h, `Animated ${alt} game`, draw));
 md.push(await card('projects', 1280, 60, 'Projects', t => txt(30, 38, 'projects', 18, t.sub)));
 const pr = [];
 for (const [i, p] of cfg.projects.entries()) pr.push(`<a href="https://github.com/${cfg.username}/${p.name}">${await card('project' + i, 630, 165, `${p.name}: ${p.text}`, project(p))}</a>`);
