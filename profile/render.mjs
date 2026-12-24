@@ -17,7 +17,7 @@ const mix = (a, b, t) => '#' + [1, 3, 5].map(i => Math.round(parseInt(a.slice(i,
 // Purple and white only, the same in GitHub's light and dark modes.
 const themesFor = A => {
   const W = t => mix('#FFFFFF', A, t);
-  const t = { card: '#1A1030', line: '#4C2F8A', text: '#FFFFFF', sub: '#C9B8F5', sq: ['#2C1D52', mix('#2C1D52', A, .6), A, W(.55), '#FFFFFF'] };
+  const t = { card: mix('#0E0A16', A, .14), line: mix('#0E0A16', A, .5), text: '#FFFFFF', sub: W(.4), sq: [mix('#0E0A16', A, .27), mix('#0E0A16', A, .65), A, W(.55), '#FFFFFF'] };
   return { light: t, dark: t };
 };
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -87,6 +87,18 @@ const runner = t => {
   return out + bar(200, 160, 30, 30, t.text, an('y', '160;160;100;160;160', 1.5, `keyTimes="0;.2;.45;.7;1" begin="-${((1220 - 215) / 1190 * 4.5 % 1.5 - .68).toFixed(2)}s"`));
 };
 
+const focus = t => cfg.focus.map(([label, value], i) => pop(rect(24 + i * 416, 24, 400, 102, t.sq[0]) + txt(48 + i * 416, 62, label, 16, t.sub) + txt(48 + i * 416, 100, value, 24, t.text), i * .4)).join('');
+
+const activity = t => {
+  const days = data.days.slice(-30), max = Math.max(1, ...days.map(d => d[1]));
+  const pts = days.map(([, n], i) => [40 + i * (1200 / (days.length - 1)), 210 - n / max * 140]);
+  const line = pts.map(p => p.map(v => v.toFixed(1)).join(' ')).join('L');
+  return txt(30, 38, 'activity, last 30 days', 18, t.sub) + sample(1280, t) +
+    `<defs><linearGradient id="g" gradientUnits="userSpaceOnUse" x1="40" x2="1240" y1="0" y2="0"><stop offset="0" stop-color="#A78BFA"/><stop offset="1" stop-color="${cfg.graphColor}"/></linearGradient><linearGradient id="f" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="${cfg.graphColor}" stop-opacity=".35"/><stop offset="1" stop-color="#A78BFA" stop-opacity="0"/></linearGradient></defs><path d="M40 210L${line}L1240 210Z" fill="url(#f)"/><path d="M${line}" fill="none" stroke="url(#g)" stroke-width="9" opacity=".25" stroke-linejoin="round"/><path d="M${line}" fill="none" stroke="url(#g)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>` +
+    pts.map(([x, y], i) => `<g class="w" style="animation-delay:${(i * .08).toFixed(2)}s">${rect(x - 5, y - 5, 10, 10, t.text)}</g>`).join('') +
+    txt(40, 236, days[0][0], 14, t.sub) + txt(1240, 236, days.at(-1)[0], 14, t.sub, 'text-anchor="end"');
+};
+
 async function save(file, w, h, t, body) {
   const chars = [...new Set((body.replace(/<[^>]+>/g, '') + 'abc').replace(/&(amp|lt|gt|quot);/g, '&<>"'))].join('');
   const f = (await subsetFont(font, chars, { targetFormat: 'woff2' })).toString('base64');
@@ -97,7 +109,7 @@ async function save(file, w, h, t, body) {
 @keyframes w{0%,30%,100%{transform:translateY(0)}15%{transform:translateY(-8px)}}
 .o{animation:o 6s linear infinite}@keyframes o{to{stroke-dashoffset:-1000}}
 @media(prefers-reduced-motion:reduce){.a,.w,.o{animation:none}.m{display:none}}`;
-  fs.writeFileSync(`profile/cards/${file}.svg`, `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}"><style>${css}</style>${rect(1, 1, w - 2, h - 2, t.card, `stroke="${t.line}" style="rx:14px"`)}${body}${orbit(w, h, t)}</svg>`);
+  fs.writeFileSync(`profile/cards/${file}.svg`, `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}"><style>${css}</style>${rect(1, 1, w - 2, h - 2, t.card, `stroke="${t.line}" style="rx:14px"`)}${body}</svg>`);
 }
 
 const glyphs = { A:'0E11111F111111',B:'1E11111E11111E',C:'0E11101010110E',D:'1E11111111111E',E:'1F10101E10101F',F:'1F10101E101010',G:'0E11101711110F',H:'1111111F111111',I:'0E04040404040E',J:'0702020202120C',K:'11121418141211',L:'1010101010101F',M:'111B1515111111',N:'11111915131111',O:'0E11111111110E',P:'1E11111E101010',Q:'0E11111115120D',R:'1E11111E141211',S:'0F10100E01011E',T:'1F040404040404',U:'1111111111110E',V:'11111111110A04',W:'1111111515150A',X:'11110A040A1111',Y:'11110A04040404',Z:'1F01020408101F' };
@@ -114,7 +126,7 @@ async function photo(t) {
       const i = (y * n + x) * 3;
       col += `<path fill="#${px.subarray(i, i + 3).toString('hex')}" d="M${30 + x * s} ${30 + y * s}h${s - .4}v${s - .4}h-${s - .4}z"/>`;
     }
-    out += pop(col, x * .02);
+    out += `<g class="w" style="animation-delay:${(x * .03).toFixed(2)}s">${col}</g>`;
   }
   return out;
 }
@@ -204,16 +216,14 @@ async function card(id, w, h, alt, draw) {
 const md = [];
 md.push(await card('header', 1280, 420, `${cfg.name}, ${cfg.role}`, header));
 md.push(await card('about', 1280, 60 + cfg.about.length * 36, cfg.about.map(a => a[0]).join('. '), about));
-md.push(await card('player', 1280, 165, 'Player level from contributions', player));
-md.push(await card('wave1', 1280, 65, 'Divider', wave));
+md.push(await card('focus', 1280, 150, cfg.focus.map(f => f.join(': ')).join('. '), focus));
 md.push(await card('stack', 1280, 60 + Math.ceil(cfg.stack.length / 8) * 130, 'Tools: ' + cfg.stack.join(', '), stack));
 md.push(await card('stats', 630, 370, `${real ? '' : 'Sample data. '}Commits ${data.commits}, repos ${data.repos}`, stats) + '\n' + await card('languages', 630, 370, 'Languages used', langs));
+md.push(await card('activity', 1280, 252, 'Contributions over the last 30 days', activity));
 md.push(await card('streak', 1280, 220, 'Contribution streak', streak));
 for (const [i, sec] of (cfg.sections || []).entries()) md.push(await card('section' + i, 1280, 70 + sec.items.length * 46, `${sec.title}: ${sec.items.map(x => x[0]).join(', ')}`, list(sec)));
-md.push(await card('wave2', 1280, 65, 'Divider', wave));
-md.push(await card('snake', 1280, 190, 'Animated snake game', snake));
-for (const [id, h, alt, draw] of [['pong', 230, 'Paddle rally', pong], ['bricks', 260, 'Brick breaker', bricks], ['shooter', 260, 'Space shooter', shooter], ['runner', 210, 'Block jumper', runner]])
-  md.push(await card(id, 1280, h, `Animated ${alt} game`, draw));
+const small = x => x.replace('width="100%"', 'width="49%"');
+md.push(small(await card('snake', 1280, 260, 'Animated snake game', snake)) + '\n' + small(await card('shooter', 1280, 260, 'Animated space shooter game', shooter)));
 md.push(await card('projects', 1280, 60, 'Projects', t => txt(30, 38, 'projects', 18, t.sub)));
 const pr = [];
 for (const [i, p] of cfg.projects.entries()) pr.push(`<a href="https://github.com/${cfg.username}/${p.name}">${await card('project' + i, 630, 165, `${p.name}: ${p.text}`, project(p))}</a>`);

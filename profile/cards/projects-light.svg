@@ -4,4 +4,4 @@
 .w{animation:w 3s ease-in-out infinite}
 @keyframes w{0%,30%,100%{transform:translateY(0)}15%{transform:translateY(-8px)}}
 .o{animation:o 6s linear infinite}@keyframes o{to{stroke-dashoffset:-1000}}
-@media(prefers-reduced-motion:reduce){.a,.w,.o{animation:none}.m{display:none}}</style><rect x="1" y="1" width="1278" height="58" rx="9.666666666666666" fill="#1A1030" stroke="#4C2F8A" style="rx:14px"/><text x="30" y="38" font-size="18" fill="#C9B8F5" >projects</text><rect class="o" x="2" y="2" width="1276" height="56" rx="13" fill="none" stroke="#bea3f1" stroke-width="8" stroke-opacity="0.25" stroke-linecap="round" pathLength="1000" stroke-dasharray="120 380"/><rect class="o" x="2" y="2" width="1276" height="56" rx="13" fill="none" stroke="#bea3f1" stroke-width="3" stroke-opacity="1" stroke-linecap="round" pathLength="1000" stroke-dasharray="120 380"/></svg>
+@media(prefers-reduced-motion:reduce){.a,.w,.o{animation:none}.m{display:none}}</style><rect x="1" y="1" width="1278" height="58" rx="9.666666666666666" fill="#1f1533" stroke="#4c317e" style="rx:14px"/><text x="30" y="38" font-size="18" fill="#d0bcf5" >projects</text></svg>

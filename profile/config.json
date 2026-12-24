@@ -79,111 +79,19 @@
     "Making games, playing with 3D and building for the web.",
     "Currently learning game dev, one project at a time."
   ],
-  "sections": [
-    {
-      "title": "quest log",
-      "items": [
-        [
-          "Finish a first small playable game",
-          "active"
-        ],
-        [
-          "Learn gameplay programming",
-          "active"
-        ],
-        [
-          "Make my own 3D assets in Blender",
-          "next"
-        ],
-        [
-          "Join a game jam",
-          "next"
-        ],
-        [
-          "Publish a game for others to play",
-          "locked"
-        ]
-      ]
-    },
-    {
-      "title": "skill tree",
-      "items": [
-        [
-          "Gameplay programming",
-          "learning"
-        ],
-        [
-          "3D modelling",
-          "learning"
-        ],
-        [
-          "Level design",
-          "next"
-        ],
-        [
-          "UI and menus",
-          "next"
-        ],
-        [
-          "Game audio",
-          "locked"
-        ],
-        [
-          "Multiplayer",
-          "locked"
-        ]
-      ]
-    },
-    {
-      "title": "game ideas",
-      "items": [
-        [
-          "Protect your base: barriers, barracks, tanks and planes",
-          "concept"
-        ]
-      ]
-    },
-    {
-      "title": "how I build",
-      "items": [
-        [
-          "Idea",
-          "01"
-        ],
-        [
-          "Prototype",
-          "02"
-        ],
-        [
-          "Play test",
-          "03"
-        ],
-        [
-          "Fix and polish",
-          "04"
-        ],
-        [
-          "Share",
-          "05"
-        ]
-      ]
-    },
-    {
-      "title": "open to",
-      "items": [
-        [
-          "Game jams",
-          "yes"
-        ],
-        [
-          "Team projects",
-          "yes"
-        ],
-        [
-          "Feedback on my work",
-          "always"
-        ]
-      ]
-    }
-  ]
+  "focus": [
+    [
+      "Building",
+      "Small games"
+    ],
+    [
+      "Learning",
+      "Gameplay and 3D"
+    ],
+    [
+      "Exploring",
+      "3D on the web"
+    ]
+  ],
+  "graphColor": "#F0ABFC"
 }
