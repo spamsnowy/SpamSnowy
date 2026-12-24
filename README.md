@@ -11,7 +11,7 @@
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stack-dark.svg"><img src="profile/cards/stack-light.svg" alt="Tools: Unity, Unreal Engine, Godot, Blender, C++, .NET, JavaScript, Git" width="100%"></picture>
 </p>
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" alt="Commits 62, repos 6" width="49%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" alt="Commits 64, repos 6" width="49%"></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img src="profile/cards/languages-light.svg" alt="Languages used" width="49%"></picture>
 </p>
 <p align="center">
@@ -34,7 +34,7 @@
 <a href="https://github.com/SpamSnowy/Test-web-Page"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project3-dark.svg"><img src="profile/cards/project3-light.svg" alt="Test-web-Page: My personal website, made while learning Git" width="49%"></picture></a>
 </p>
 <p align="center">
-<a href="https://github.com/SpamSnowy"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/github-dark.svg"><img src="profile/cards/github-light.svg" alt="GitHub" width="23%"></picture></a>
+
 </p>
 <p align="center">
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/footer-dark.svg"><img src="profile/cards/footer-light.svg" alt="git push origin main: Everything up-to-date" width="100%"></picture>
