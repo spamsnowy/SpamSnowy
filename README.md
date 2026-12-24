@@ -11,7 +11,11 @@
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stack-dark.svg"><img src="profile/cards/stack-light.svg" alt="Tools: Unity, Unreal Engine, Godot, Blender, C++, .NET, JavaScript, Git" width="100%"></picture>
 </p>
 <p align="center">
+<<<<<<< HEAD
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" alt="Sample data. Commits 120, repos 6" width="49%"></picture>
+=======
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" alt="Commits 60, repos 6" width="49%"></picture>
+>>>>>>> a5aa7e0ffbc9a1b5cff0097b6d2886ee8c4c47dc
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img src="profile/cards/languages-light.svg" alt="Languages used" width="49%"></picture>
 </p>
 <p align="center">
